@@ -81,15 +81,15 @@ object Flat2DSceneRenderer {
         path.reset(); path.moveTo(cx-r*.55f,cy-r*.85f); path.lineTo(cx+r*.2f,cy-r*.75f)
         path.lineTo(cx+r*.75f,cy-r*.15f); path.lineTo(cx+r*.45f,cy+r*.8f)
         path.lineTo(cx-r*.15f,cy+r*.95f); path.lineTo(cx-r*.7f,cy+r*.25f); path.close()
-        fill.color=Color.argb(a,65,145,105); canvas.drawPath(path,fill)
-        stroke.color=Color.argb(a,250,210,90); stroke.strokeWidth=3f; canvas.drawPath(path,stroke)
+        fill.color=Color.argb(a,65,145,105); c.drawPath(path,fill)
+        stroke.color=Color.argb(a,250,210,90); stroke.strokeWidth=3f; c.drawPath(path,stroke)
         for(i in 0..2){ val x=cx-r*.45f+i*r*.42f; val y=cy+r*(.35f-i*.42f)
             fill.color=Color.argb((a*(.45f+.45f* kotlin.math.abs(sin(t*3+i)))).toInt(),230,65,65)
-            canvas.drawCircle(x,y,8f,fill); stroke.color=Color.argb(a,255,235,200); stroke.strokeWidth=2f; canvas.drawCircle(x,y,14f,stroke)
+            c.drawCircle(x,y,8f,fill); stroke.color=Color.argb(a,255,235,200); stroke.strokeWidth=2f; c.drawCircle(x,y,14f,stroke)
         }
         // dotted route
         stroke.color=Color.argb(a,255,210,70); stroke.strokeWidth=3f
-        for(i in 0..8){ val f=i/8f; canvas.drawCircle(cx-r*.48f+f*r*.95f,cy+r*.42f-f*r*.82f,2.5f,stroke) }
+        for(i in 0..8){ val f=i/8f; c.drawCircle(cx-r*.48f+f*r*.95f,cy+r*.42f-f*r*.82f,2.5f,stroke) }
     }
 
     private fun drawAircraft(c: Canvas, w: Int, h: Int, t: Float, a: Int) {
